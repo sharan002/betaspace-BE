@@ -2940,10 +2940,10 @@ app.post("/leads/bulk-campaign", async (req, res) => {
       }
     );
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({ error: `WhatsApp service returned ${response.status}` }));
 
     return res.status(response.status).json({
-      success: true,
+      success: response.ok,
       data
     });
 
